@@ -74,6 +74,20 @@ Les couleurs du canvas changent avec le thème (lues à chaque frame dans
   `style.css`. Pour supprimer l'effet, mettez `#bgCanvas { display:none }`.
 - **Couleurs** : blocs `:root` et `[data-theme="dark"]`.
 
+## Formulaire de contact
+
+Le formulaire envoie les messages par **Web3Forms** — aucun serveur à gérer.
+
+- La clé d'accès est dans `index.html`, champ caché `name="access_key"`
+  (valeur `276bde46-5e88-4106-92ed-33e8baa14175`).
+- **Changer l'adresse de réception** : connectez-vous sur
+  [web3forms.com](https://web3forms.com) avec le courriel associé à cette clé,
+  ou créez une nouvelle clé et remplacez la valeur dans `index.html`.
+- Le champ `subject` est traduit automatiquement selon la langue active.
+- `botcheck` est un piège à robots invisible : ne le supprimez pas.
+- En cas d'échec réseau, un lien « écrire directement » apparaît sous le bouton.
+- Offre gratuite : 250 envois par mois.
+
 ## Accessibilité
 
 - Lien d'évitement, `aria-expanded` sur les boutons de menu, `aria-selected`

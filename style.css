@@ -789,7 +789,44 @@ main { position: relative; z-index: 1; }
 }
 .cform textarea { resize: vertical; min-height: 96px; }
 .cform .btn { margin-top: 12px; }
+.cform .btn:disabled { opacity: .62; cursor: progress; }
 .cform__note { font-size: .7rem; color: var(--muted); text-align: center; }
+
+/* message de retour du formulaire (Web3Forms) */
+.cform__status {
+  margin: 2px 0 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: .76rem;
+  line-height: 1.5;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.cform__status--pending {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+.cform__status--ok {
+  color: #0E7490;
+  border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+}
+.cform__status--err {
+  color: #C2410C;
+  border-color: color-mix(in srgb, var(--orange) 42%, transparent);
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+}
+.cform__status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+[data-theme="dark"] .cform__status--ok { color: var(--cyan); }
+[data-theme="dark"] .cform__status--err { color: var(--orange); }
+
+/* piège à robots — invisible pour les humains */
+.hp-field {
+  position: absolute; left: -9999px; top: 0;
+  width: 1px; height: 1px; opacity: 0;
+  pointer-events: none;
+}
 
 /* ============ FOOTER ============ */
 .foot {

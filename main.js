@@ -167,7 +167,12 @@
       'form.email': 'Courriel',
       'form.msg': 'Message',
       'form.send': 'Envoyer',
-      'form.note': 'Ouvre votre client de courriel avec un message pré-rempli.',
+      'form.subject': 'Portfolio — Nouveau message',
+      'form.sending': 'Envoi en cours…',
+      'form.ok': 'Message envoyé. Merci — je vous réponds sous 24 à 48 h.',
+      'form.err': 'L’envoi a échoué. Réessayez ou écrivez à hallil.halim.otta@gmail.com.',
+      'form.mailto': 'Écrire directement →',
+      'form.note': 'Réponse sous 24 à 48 h · vos coordonnées restent confidentielles.',
 
       'foot.top': 'Retour en haut'
     },
@@ -333,7 +338,12 @@
       'form.email': 'Email',
       'form.msg': 'Message',
       'form.send': 'Send',
-      'form.note': 'Opens your email client with a pre-filled message.',
+      'form.subject': 'Portfolio — New message',
+      'form.sending': 'Sending…',
+      'form.ok': 'Message sent. Thanks — I’ll reply within 24 to 48 hours.',
+      'form.err': 'Sending failed. Please try again or email hallil.halim.otta@gmail.com.',
+      'form.mailto': 'Email directly →',
+      'form.note': 'Reply within 24–48 h · your details stay private.',
 
       'foot.top': 'Back to top'
     }
@@ -651,26 +661,70 @@
   });
 
   /* ============================================================
-     9. FORMULAIRE
+     9. FORMULAIRE — envoi via Web3Forms (pas de backend)
      ============================================================ */
   const form = $('#contactForm');
+  const formStatus = $('#formStatus');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const subjectField = $('#cfSubject');
+
+  function t(key) {
+    const dict = I18N[html.getAttribute('data-lang')] || I18N.fr;
+    return dict[key] || '';
+  }
+
+  function setFormStatus(kind, key) {
+    formStatus.className = 'cform__status cform__status--' + kind;
+    formStatus.textContent = t(key);
+    if (kind === 'err') {
+      const link = document.createElement('a');
+      link.href = 'mailto:hallil.halim.otta@gmail.com';
+      link.textContent = ' ' + t('form.mailto');
+      formStatus.appendChild(link);
+    }
+    formStatus.hidden = false;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    const name = $('#cfName').value.trim();
-    const email = $('#cfEmail').value.trim();
-    const msg = $('#cfMsg').value.trim();
 
-    if (!name || !email || !msg) {
-      (!name ? $('#cfName') : !email ? $('#cfEmail') : $('#cfMsg')).focus();
-      return;
-    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (subjectField) subjectField.value = t('form.subject') || subjectField.value;
 
-    const isEn = html.getAttribute('data-lang') === 'en';
-    const subject = (isEn ? 'Portfolio contact — ' : 'Contact portfolio — ') + name;
-    const body = msg + '\n\n—\n' + name + '\n' + email;
+    // Web3Forms attend un payload JSON (le multipart est rejeté)
+    const payload = {};
+    new FormData(form).forEach(function (value, key) {
+      if (key !== 'botcheck') payload[key] = value;
+    });
+    const honey = form.querySelector('[name="botcheck"]');
+    payload.botcheck = honey ? honey.checked : false;
 
-    window.location.href = 'mailto:hallil.halim.otta@gmail.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('form.sending');
+    setFormStatus('pending', 'form.sending');
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.success) throw new Error(data.message || 'HTTP ' + res.status);
+          return data;
+        });
+      })
+      .then(function () {
+        form.reset();
+        setFormStatus('ok', 'form.ok');
+      })
+      .catch(function () {
+        setFormStatus('err', 'form.err');
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('form.send');
+      });
   });
 
 })();

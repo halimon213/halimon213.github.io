@@ -494,7 +494,11 @@
         </a></li>
       </ul>
 
-      <form class="cform" id="contactForm" novalidate>
+      <form class="cform" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="276bde46-5e88-4106-92ed-33e8baa14175">
+        <input type="hidden" name="subject" id="cfSubject" value="Portfolio — Nouveau message">
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <label for="cfName" data-i18n="form.name">Nom</label>
         <input id="cfName" name="name" type="text" autocomplete="name" required>
         <label for="cfEmail" data-i18n="form.email">Courriel</label>
@@ -502,7 +506,8 @@
         <label for="cfMsg" data-i18n="form.msg">Message</label>
         <textarea id="cfMsg" name="message" rows="4" required></textarea>
         <button class="btn btn--accent btn--full" type="submit" data-i18n="form.send">Envoyer</button>
-        <p class="cform__note" data-i18n="form.note">Ouvre votre client de courriel avec un message pré-rempli.</p>
+        <p class="cform__note" data-i18n="form.note">Réponse sous 24 à 48 h · vos coordonnées restent confidentielles.</p>
+        <p class="cform__status" id="formStatus" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </div>
