@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halim Hallil — Étudiant en programmation informatique</title>
+<meta name="description" data-i18n-content="meta.desc" content="Étudiant en 2e session du DEC en programmation informatique au Collège La Cité, Ottawa. 13 ans de génie électrique en transition vers le développement logiciel.">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="assets/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#accueil" data-i18n="a11y.skip">Aller au contenu</a>
+
+<!-- ============ ARRIÈRE-PLAN DYNAMIQUE ============ -->
+<div class="bg" aria-hidden="true">
+  <canvas id="bgCanvas"></canvas>
+  <span class="blob blob--1"></span>
+  <span class="blob blob--2"></span>
+  <span class="blob blob--3"></span>
+  <span class="bg-grain"></span>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ============ CARTE PROFIL (gauche) ============ -->
+<aside class="profile" id="profile">
+  <div class="profile__photo">
+    <img src="assets/photo.jpg" alt="Portrait de Halim Hallil" width="832" height="1248">
+    <span class="hire-badge">
+      <span class="hire-dot" aria-hidden="true"></span>
+      <span data-i18n="profile.badge">Ouvert aux stages</span>
+    </span>
+    <ul class="social-strip">
+      <li><a href="mailto:hallil.halim.otta@gmail.com" aria-label="Courriel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+      </a></li>
+      <li><a href="tel:+14383415809" aria-label="Téléphone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+      </a></li>
+      <li><a href="#contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4z"/></svg>
+      </a></li>
+      <li><a href="#projets" aria-label="Projets">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2.5h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </a></li>
+    </ul>
+  </div>
+
+  <div class="profile__body">
+    <p class="profile__hi" data-i18n="profile.hi">Bonjour, je suis</p>
+    <h2 class="profile__name">Halim Hallil</h2>
+    <p class="profile__role" data-i18n="profile.role">Étudiant en programmation</p>
+
+    <div class="profile__actions">
+      <a class="btn btn--accent" href="#contact" data-i18n="profile.cta1">Me contacter</a>
+      <a class="btn btn--ghost" href="assets/CV_Halim_Hallil_Francais.pdf" download data-cv-href data-i18n="profile.cta2">Télécharger CV</a>
+    </div>
+
+    <ul class="profile__meta">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span>Ottawa, ON</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+        <span data-i18n="profile.lang">FR · EN</span>
+      </li>
+    </ul>
+  </div>
+</aside>
+
+<!-- ============ RAIL D'ICÔNES (droite) ============ -->
+<nav class="rail" id="rail" aria-label="Navigation principale">
+  <a class="rail__link is-active" href="#accueil" data-section="accueil" aria-label="Accueil" title="Accueil">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.5l8 7V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+  </a>
+  <a class="rail__link" href="#apropos" data-section="apropos" aria-label="À propos" title="À propos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-6.5 7.5-6.5s7.5 2.4 7.5 6.5"/></svg>
+  </a>
+  <a class="rail__link" href="#parcours" data-section="parcours" aria-label="Parcours" title="Parcours">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.2a1.7 1.7 0 0 1 1.7-1.7h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/><path d="M2.5 12.5h19"/></svg>
+  </a>
+  <a class="rail__link" href="#projets" data-section="projets" aria-label="Projets" title="Projets">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2.5h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+  </a>
+  <a class="rail__link" href="#competences" data-section="competences" aria-label="Compétences" title="Compétences">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21 8l-9 4.8L3 8z"/><path d="M3 12.5 12 17.3l9-4.8M3 16.8 12 21.6l9-4.8"/></svg>
+  </a>
+  <a class="rail__link" href="#formation" data-section="formation" aria-label="Formation" title="Formation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 8l-10 4.5L2 8z"/><path d="M6 10.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.8"/></svg>
+  </a>
+  <a class="rail__link" href="#contact" data-section="contact" aria-label="Contact" title="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4z"/></svg>
+  </a>
+</nav>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="tools">
+  <button class="tool" id="langToggle" type="button" aria-label="Changer de langue">
+    <span class="tool__fr">FR</span><span class="tool__sep">/</span><span class="tool__en">EN</span>
+  </button>
+  <button class="tool tool--icon" id="themeToggle" type="button" aria-label="Basculer le thème">
+    <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M4.2 12H1.8M22.2 12h-2.4M6.5 6.5 4.8 4.8M19.2 19.2l-1.7-1.7M17.5 6.5l1.7-1.7M4.8 19.2l1.7-1.7"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+  </button>
+  <button class="tool tool--icon menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuOverlay">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- ============ MENU PLEIN ÉCRAN ============ -->
+<div class="menu-overlay" id="menuOverlay" hidden>
+  <nav class="menu-nav" aria-label="Menu">
+    <a href="#accueil"><em>01</em><span data-i18n="nav.home">Accueil</span></a>
+    <a href="#apropos"><em>02</em><span data-i18n="nav.about">À propos</span></a>
+    <a href="#parcours"><em>03</em><span data-i18n="nav.exp">Parcours</span></a>
+    <a href="#projets"><em>04</em><span data-i18n="nav.proj">Projets</span></a>
+    <a href="#competences"><em>05</em><span data-i18n="nav.skills">Compétences</span></a>
+    <a href="#formation"><em>06</em><span data-i18n="nav.edu">Formation</span></a>
+    <a href="#contact"><em>07</em><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:hallil.halim.otta@gmail.com">hallil.halim.otta@gmail.com</a>
+    <a href="tel:+14383415809">+1 (438) 341-5809</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="section hero" id="accueil">
+  <span class="edge-text edge-text--l" aria-hidden="true">Programmation</span>
+  <span class="edge-text edge-text--r" aria-hidden="true">Ottawa · 2026</span>
+
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.5l8 7V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span data-i18n="pill.home">Accueil</span>
+    </p>
+
+    <h1 class="hero__title">
+      <span class="hero__line" data-i18n="hero.l1">Je suis Halim,</span>
+      <span class="hero__line"><span class="accent" data-i18n="hero.l2">étudiant en programmation</span></span>
+      <span class="hero__line" data-i18n="hero.l3">à Ottawa</span>
+    </h1>
+
+    <p class="hero__lede" data-i18n="hero.lede">2e session du DEC en programmation informatique au Collège La Cité. J'arrive du génie électrique — 13 ans sur les réseaux haute tension — et je transpose cette rigueur dans le code.</p>
+
+    <div class="hero__actions">
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="#contact" data-i18n="hero.cta1">Me contacter</a>
+        <a class="btn btn--text" href="#projets">
+          <span data-i18n="hero.cta2">Voir mes projets</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <a class="scroll-badge" href="#apropos" aria-label="Défiler vers le bas">
+        <svg viewBox="0 0 100 100" class="scroll-badge__ring" aria-hidden="true">
+          <defs><path id="circlePath" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>
+          <text><textPath href="#circlePath">SCROLL DOWN · EXPLORE MORE · </textPath></text>
+        </svg>
+        <span class="scroll-badge__arrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <ul class="hero__strip">
+      <li><span class="strip-tag">80 MVA</span><em data-i18n="strip.1">poste source</em></li>
+      <li><span class="strip-tag">−86 %</span><em data-i18n="strip.2">incidents aviaires</em></li>
+      <li><span class="strip-tag">32</span><em data-i18n="strip.3">transformateurs testés</em></li>
+      <li><span class="strip-tag">Java</span><em data-i18n="strip.4">POO</em></li>
+      <li><span class="strip-tag">SQL</span><em data-i18n="strip.5">modélisation</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="section" id="apropos">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-6.5 7.5-6.5s7.5 2.4 7.5 6.5"/></svg>
+      <span data-i18n="pill.about">À propos</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="about.h1">À propos</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="about.h2">de moi</span>
+    </h2>
+
+    <p class="lead" data-i18n="about.lead">Je suis en 2e session du DEC en programmation informatique au Collège La Cité, à Ottawa. J'y apprends les fondations du métier — Java, développement web, bases de données — après 13 ans passés à exploiter des réseaux électriques haute tension.</p>
+
+    <p class="body-text" data-i18n="about.body">Cette expérience m'a donné une méthode : diagnostiquer avant de corriger, documenter ce qu'on fait, et ne jamais livrer quelque chose qu'on ne comprend pas. Je l'applique maintenant à l'apprentissage du code, avec des projets de cours plutôt que des années de pratique professionnelle en TI.</p>
+
+    <dl class="info-rows">
+      <div><dt data-i18n="about.email">Courriel</dt><dd><a href="mailto:hallil.halim.otta@gmail.com">hallil.halim.otta@gmail.com</a></dd></div>
+      <div><dt data-i18n="about.status">Statut</dt><dd><span class="dot-live" aria-hidden="true"></span><span data-i18n="about.status.v">Ouvert aux stages</span></dd></div>
+      <div><dt data-i18n="about.loc">Localisation</dt><dd>Ottawa, ON — Canada</dd></div>
+      <div><dt data-i18n="about.lang">Langues</dt><dd data-i18n="about.lang.v">Français · Anglais intermédiaire</dd></div>
+    </dl>
+
+    <ul class="stats">
+      <li><strong>2<sup>e</sup></strong><span data-i18n="stat.1">session du DEC</span></li>
+      <li><strong>13</strong><span data-i18n="stat.2">ans en génie électrique</span></li>
+      <li><strong>3</strong><span data-i18n="stat.3">projets de cours</span></li>
+      <li><strong>0</strong><span data-i18n="stat.4">accident sous ma direction</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="section" id="parcours">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.2a1.7 1.7 0 0 1 1.7-1.7h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg>
+      <span data-i18n="pill.exp">Parcours</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="exp.h1">Mon</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="exp.h2">parcours</span>
+    </h2>
+
+    <div class="timeline">
+      <article class="tl reveal">
+        <div class="tl__head">
+          <span class="tl__date">2026 — <span data-i18n="exp.now">en cours</span></span>
+          <span class="tl__badge" data-i18n="exp.badge.study">Formation</span>
+        </div>
+        <h3 data-i18n="exp2.title">DEC en programmation informatique — 2e session</h3>
+        <p class="tl__org">Collège La Cité · Ottawa, ON</p>
+        <ul class="tl__list">
+          <li data-i18n="exp2.b1">Programmation orientée objet en Java : classes, héritage, encapsulation, exceptions.</li>
+          <li data-i18n="exp2.b2">Développement web : HTML5 sémantique, CSS3 (Flexbox, Grid, responsive), JavaScript côté client.</li>
+          <li data-i18n="exp2.b3">Bases de données relationnelles : modèle entité-association, normalisation, requêtes SQL.</li>
+          <li data-i18n="exp2.b4">Algorithmique, structures de base, débogage méthodique et projets d'équipe.</li>
+        </ul>
+      </article>
+
+      <article class="tl reveal">
+        <div class="tl__head">
+          <span class="tl__date">2012 — 2025</span>
+          <span class="tl__badge" data-i18n="exp.badge.job">Emploi</span>
+        </div>
+        <h3 data-i18n="exp1.title">Ingénieur d'exploitation et de maintenance des réseaux électriques</h3>
+        <p class="tl__org">SONELGAZ <span data-i18n="exp1.org">— Société Nationale de l'Électricité et du Gaz, Algérie</span></p>
+        <ul class="tl__list">
+          <li data-i18n="exp1.b1">Gestion et maintenance des réseaux MT/BT sur des centaines de kilomètres d'infrastructures aériennes et souterraines.</li>
+          <li data-i18n="exp1.b2">Diagnostic et résolution des pannes, rétablissement du courant en conformité avec les normes de sécurité.</li>
+          <li data-i18n="exp1.b3">Supervision de la mise en service et du suivi de performance des postes et transformateurs.</li>
+          <li data-i18n="exp1.b4">Plus de 300 travaux programmés et interventions d'urgence coordonnés par an.</li>
+          <li data-i18n="exp1.b5">Supervision d'une équipe de 17 techniciens — zéro accident sous ma direction.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section class="section" id="projets">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2.5h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="pill.proj">Projets</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="proj.h1">Mes</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="proj.h2">projets</span>
+    </h2>
+
+    <div class="filters" role="tablist" aria-label="Filtrer les projets">
+      <button class="filter is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">Tout</button>
+      <button class="filter" data-filter="pro" role="tab" aria-selected="false" data-i18n="filter.pro">Professionnel</button>
+      <button class="filter" data-filter="course" role="tab" aria-selected="false" data-i18n="filter.course">Projets de cours</button>
+    </div>
+
+    <div class="proj-grid">
+      <article class="card reveal" data-cat="pro">
+        <div class="card__top">
+          <span class="card__num">01</span>
+          <span class="card__cat" data-i18n="p1.cat">Professionnel</span>
+        </div>
+        <h3 data-i18n="p1.title">Poste source 80 MVA — 60/30 kV</h3>
+        <p data-i18n="p1.desc">Pilotage de l'étude et de la mise en œuvre d'un poste source de 80 MVA, renforçant la capacité et la fiabilité du réseau.</p>
+        <ul class="card__metrics">
+          <li><strong>80 MVA</strong><span data-i18n="p1.m1">puissance installée</span></li>
+          <li><strong>60/30 kV</strong><span data-i18n="p1.m2">transformation</span></li>
+        </ul>
+        <ul class="chips"><li>Études réseau</li><li>Protection</li><li>Commissioning</li></ul>
+      </article>
+
+      <article class="card reveal" data-cat="pro">
+        <div class="card__top">
+          <span class="card__num">02</span>
+          <span class="card__cat" data-i18n="p2.cat">Professionnel</span>
+        </div>
+        <h3 data-i18n="p2.title">Support de nidification anti-aviaire</h3>
+        <p data-i18n="p2.desc">Conception d'un support de nidification innovant pour prévenir les pannes causées par les oiseaux sur les lignes MT.</p>
+        <ul class="card__metrics">
+          <li><strong>−86 %</strong><span data-i18n="p2.m1">incidents aviaires</span></li>
+          <li><strong>MT</strong><span data-i18n="p2.m2">réseau concerné</span></li>
+        </ul>
+        <ul class="chips"><li>Conception</li><li>Fiabilité</li><li>Innovation</li></ul>
+      </article>
+
+      <article class="card reveal" data-cat="pro">
+        <div class="card__top">
+          <span class="card__num">03</span>
+          <span class="card__cat" data-i18n="p3.cat">Professionnel</span>
+        </div>
+        <h3 data-i18n="p3.title">Banc d'essai d'isolement de transformateurs</h3>
+        <p data-i18n="p3.desc">Prototype de banc d'essai pour diagnostiquer les équipements endommagés et optimiser la maintenance.</p>
+        <ul class="card__metrics">
+          <li><strong>32</strong><span data-i18n="p3.m1">transformateurs testés</span></li>
+          <li><strong>Prototype</strong><span data-i18n="p3.m2">validé</span></li>
+        </ul>
+        <ul class="chips"><li>MATLAB</li><li>Essais</li><li>Diagnostic</li></ul>
+      </article>
+
+      <article class="card reveal" data-cat="course">
+        <div class="card__top">
+          <span class="card__num">04</span>
+          <span class="card__cat" data-i18n="p4.cat">Projet de cours</span>
+        </div>
+        <h3 data-i18n="p4.title">Application de gestion en Java</h3>
+        <p data-i18n="p4.desc">Application console structurée en classes : héritage, encapsulation, collections et gestion des exceptions, avec menus et validation des saisies.</p>
+        <ul class="card__metrics">
+          <li><strong>Java</strong><span data-i18n="p4.m1">langage</span></li>
+          <li><strong>POO</strong><span data-i18n="p4.m2">concepts</span></li>
+        </ul>
+        <ul class="chips"><li>Java</li><li>Collections</li><li>Exceptions</li></ul>
+      </article>
+
+      <article class="card reveal" data-cat="course">
+        <div class="card__top">
+          <span class="card__num">05</span>
+          <span class="card__cat" data-i18n="p5.cat">Projet de cours</span>
+        </div>
+        <h3 data-i18n="p5.title">Site web responsive</h3>
+        <p data-i18n="p5.desc">Site multi-pages en HTML5 et CSS3 : Flexbox et Grid, adaptation mobile, formulaires validés et interactions JavaScript.</p>
+        <ul class="card__metrics">
+          <li><strong>Responsive</strong><span data-i18n="p5.m1">mobile first</span></li>
+          <li><strong>HTML / CSS</strong><span data-i18n="p5.m2">bases</span></li>
+        </ul>
+        <ul class="chips"><li>HTML5</li><li>CSS3</li><li>Flexbox</li><li>Grid</li></ul>
+      </article>
+
+      <article class="card reveal" data-cat="course">
+        <div class="card__top">
+          <span class="card__num">06</span>
+          <span class="card__cat" data-i18n="p6.cat">Projet de cours</span>
+        </div>
+        <h3 data-i18n="p6.title">Base de données relationnelle</h3>
+        <p data-i18n="p6.desc">Schéma entité-association, normalisation, création des tables et jeu de requêtes SQL : jointures, filtres, regroupements.</p>
+        <ul class="card__metrics">
+          <li><strong>SQL</strong><span data-i18n="p6.m1">requêtes</span></li>
+          <li><strong>MCD</strong><span data-i18n="p6.m2">modélisation</span></li>
+        </ul>
+        <ul class="chips"><li>SQL</li><li>MCD</li><li>Jointures</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section class="section" id="competences">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21 8l-9 4.8L3 8z"/><path d="M3 12.5 12 17.3l9-4.8M3 16.8 12 21.6l9-4.8"/></svg>
+      <span data-i18n="pill.skills">Compétences</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="skills.h1">Mes</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="skills.h2">compétences</span>
+    </h2>
+
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3 data-i18n="sk1.t">Programmation</h3>
+        <ul>
+          <li><span data-i18n="sk1.i1">Java — POO, héritage, collections</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk1.i2">Algorithmique et structures de base</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk1.i3">Débogage et tests manuels</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk1.i4">Python — scripts de base</span><span class="meter" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk1.i5">Git / GitHub</span><span class="meter" data-level="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3 data-i18n="sk2.t">Développement web</h3>
+        <ul>
+          <li><span data-i18n="sk2.i1">HTML5 sémantique</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk2.i2">CSS3 — Flexbox, Grid, responsive</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk2.i3">Formulaires et validation</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk2.i4">JavaScript — DOM et événements</span><span class="meter" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk2.i5">Accessibilité de base</span><span class="meter" data-level="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3 data-i18n="sk3.t">Bases de données</h3>
+        <ul>
+          <li><span data-i18n="sk3.i1">Modèle entité-association</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk3.i2">SQL — SELECT, JOIN, INSERT</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk3.i3">Normalisation et intégrité</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk3.i4">Agrégations — GROUP BY</span><span class="meter" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk3.i5">SQL Server / MySQL</span><span class="meter" data-level="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3 data-i18n="sk4.t">Génie électrique</h3>
+        <ul>
+          <li><span data-i18n="sk4.i1">Exploitation HT 60 kV, postes</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk4.i2">Protection des réseaux, relais</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk4.i3">SCADA, Micro SCADA, GE F650</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk4.i4">AutoCAD, MATLAB</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span data-i18n="sk4.i5">Habilitations HC · LC · BR</span><span class="meter" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="meter-note" data-i18n="skills.note">Niveaux selon ma progression réelle au DEC (2e session) : 4 points = pratiqué et évalué en cours · 2 points = vu et exercé · 1 point = découvert.</p>
+  </div>
+</section>
+
+<!-- ============ FORMATION ============ -->
+<section class="section" id="formation">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 8l-10 4.5L2 8z"/><path d="M6 10.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.8"/></svg>
+      <span data-i18n="pill.edu">Formation</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="edu.h1">Ma</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="edu.h2">formation</span>
+    </h2>
+
+    <ul class="edu">
+      <li class="reveal"><span class="edu__y" data-i18n="edu.now">En cours</span><div><h3 data-i18n="ed1.t">DEC — Programmation informatique (2e session)</h3><p>Collège La Cité · Ottawa, ON</p></div></li>
+      <li class="reveal"><span class="edu__y">2026</span><div><h3 data-i18n="ed2.t">Programme Passerelle en Génie</h3><p>ACCES Employment &amp; Seneca College · ON</p></div></li>
+      <li class="reveal"><span class="edu__y">2025</span><div><h3 data-i18n="ed3.t">Programme d'accès au marché du travail canadien</h3><p>Collège La Cité · Ottawa, ON</p></div></li>
+      <li class="reveal"><span class="edu__y">2024</span><div><h3 data-i18n="ed4.t">Exploitation des réseaux haute tension</h3><p>Centre de formation Sonelgaz · Algérie</p></div></li>
+      <li class="reveal"><span class="edu__y">2022</span><div><h3 data-i18n="ed5.t">Protection numérique des réseaux HT</h3><p>Centre de formation Sonelgaz · Algérie</p></div></li>
+      <li class="reveal"><span class="edu__y">2011</span><div><h3 data-i18n="ed8.t">Maîtrise en génie électrique — Réseaux</h3><p>Université Abderrahmane Mira · Béjaïa, Algérie</p></div></li>
+      <li class="reveal"><span class="edu__y">2008</span><div><h3 data-i18n="ed9.t">Diplôme d'ingénieur en génie électrique</h3><p>Université Abderrahmane Mira · Béjaïa, Algérie</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--last" id="contact">
+  <div class="shell">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4z"/></svg>
+      <span data-i18n="pill.contact">Contact</span>
+    </p>
+
+    <h2 class="title">
+      <span data-i18n="contact.h1">Travaillons</span>
+      <i class="title__dash" aria-hidden="true"></i>
+      <span class="accent" data-i18n="contact.h2">ensemble</span>
+    </h2>
+
+    <p class="lead" data-i18n="contact.lead">Vous cherchez un stagiaire motivé, rigoureux, avec un vrai bagage technique ? Écrivez-moi — je réponds rapidement.</p>
+
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li><a href="mailto:hallil.halim.otta@gmail.com">
+          <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <span><em data-i18n="contact.email">Courriel</em><strong>hallil.halim.otta@gmail.com</strong></span>
+        </a></li>
+        <li><a href="tel:+14383415809">
+          <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+          <span><em data-i18n="contact.phone">Téléphone</em><strong>+1 (438) 341-5809</strong></span>
+        </a></li>
+        <li><a href="assets/CV_Halim_Hallil_Francais.pdf" download data-cv-href>
+          <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19.5h16"/></svg></span>
+          <span><em data-i18n="contact.cv">Curriculum vitæ</em><strong data-i18n="contact.cv.v">Télécharger le PDF</strong></span>
+        </a></li>
+      </ul>
+
+      <form class="cform" id="contactForm" novalidate>
+        <label for="cfName" data-i18n="form.name">Nom</label>
+        <input id="cfName" name="name" type="text" autocomplete="name" required>
+        <label for="cfEmail" data-i18n="form.email">Courriel</label>
+        <input id="cfEmail" name="email" type="email" autocomplete="email" required>
+        <label for="cfMsg" data-i18n="form.msg">Message</label>
+        <textarea id="cfMsg" name="message" rows="4" required></textarea>
+        <button class="btn btn--accent btn--full" type="submit" data-i18n="form.send">Envoyer</button>
+        <p class="cform__note" data-i18n="form.note">Ouvre votre client de courriel avec un message pré-rempli.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Halim Hallil</p>
+  <a href="#accueil" data-i18n="foot.top">Retour en haut</a>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
